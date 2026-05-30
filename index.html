@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GWA Calculator</title>
+  </head>
+  <body class="bg-gray-50 min-h-screen p-4 md:p-10">
+    <div id="app" class="max-w-lg w-full mx-auto 
+                bg-white/5 backdrop-blur-xl 
+                border border-white/10 
+                shadow-[0_20px_50px_rgba(0,0,0,0.3)] 
+                rounded-3xl p-8 text-gray-200">
+                
+      <h1 class="text-3xl font-bold mb-6 text-center text-white">GWA Calculator</h1>
+      
+      <style>
+        input {
+          background: rgba(255, 255, 255, 0.05) !important;
+          border: 1px solid rgba(255, 255, 255, 0.1) !important;
+          color: white !important;
+        }
+        input::placeholder { color: rgba(255, 255, 255, 0.3); }
+      </style>
+
+      <div id="subject-container" class="space-y-4"></div>
+      
+      <button id="add-btn" class="w-full mt-6 bg-blue-600 text-white hover:bg-blue-500 py-3 rounded-xl transition font-semibold shadow-lg shadow-blue-900/20">
+        + Add Subject
+      </button>
+      
+      <div class="mt-8 text-center border-t border-white/10 pt-6">
+        <p class="text-gray-400">Your GWA:</p>
+        <span id="gwa-display" class="text-5xl font-extrabold text-blue-400">0.00</span>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

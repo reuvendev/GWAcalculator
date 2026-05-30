@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+body {
+  /* Deep dark charcoal background */
+  background-color: #0a0a0c; 
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* The blue element as a soft glow */
+  background-image: radial-gradient(circle at 30% 20%, rgba(37, 99, 235, 0.15), transparent 50%);
+}
