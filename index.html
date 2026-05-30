@@ -6,10 +6,10 @@
   <title>GWA Calculator</title>
 </head>
 <body>
-  <div id="app" class="bg-[#111112] border border-[#ffffff1a] shadow-2xl rounded-3xl p-8">
+  <div id="app" class="bg-[#111112] border border-[#ffffff1a] shadow-2xl rounded-3xl p-8 w-full max-w-[400px]">
     <h1 class="text-3xl font-bold mb-6 text-center text-white">GWA Calculator</h1>
     <div id="subject-container" class="space-y-4"></div>
-    <button id="add-btn" class="w-full mt-6 bg-blue-600 hover:bg-blue-500 py-3 rounded-xl font-semibold transition">+ Add Subject</button>
+    <button id="add-btn" class="w-full mt-6 bg-blue-600 hover:bg-blue-500 py-3 rounded-xl font-semibold text-white transition">+ Add Subject</button>
 
     <div class="mt-8 text-center border-t border-[#ffffff1a] pt-6">
       <p class="text-gray-400">Your GWA:</p>
@@ -21,7 +21,6 @@
       <input type="text" id="in-name" placeholder="Name" class="w-full bg-[#262629] border border-[#ffffff1a] p-2 rounded mb-2 text-white">
       <input type="text" id="in-school" placeholder="School" class="w-full bg-[#262629] border border-[#ffffff1a] p-2 rounded mb-2 text-white">
       <input type="text" id="in-prog" placeholder="Program" class="w-full bg-[#262629] border border-[#ffffff1a] p-2 rounded mb-4 text-white">
-      
       <div class="grid grid-cols-2 gap-2 text-xs text-gray-400 mb-4">
         <label><input type="checkbox" id="t-name" checked> Name</label>
         <label><input type="checkbox" id="t-sch" checked> School</label>
@@ -31,25 +30,22 @@
     </div>
   </div>
 
-  <div id="capture-card" class="mt-10 p-10 bg-[#0f1115] rounded-3xl text-white border border-[#ffffff1a] shadow-2xl relative overflow-hidden">
-    <div class="absolute -top-10 -right-10 w-40 h-40 bg-[#3b82f633] rounded-full blur-3xl"></div>
-    <h1 class="text-xs uppercase tracking-widest text-[#60a5fa] font-bold mb-2">Academic Excellence</h1>
-    <h2 class="text-3xl font-serif font-bold text-white mb-6">Dean's Lister</h2>
-    <div class="space-y-3">
-      <p id="c-name" class="text-xl font-medium break-words">Name</p>
-      <p id="c-sch" class="text-sm text-[#9ca3af] break-words">School</p>
-      <p id="c-pro" class="text-sm text-[#9ca3af] break-words">Program</p>
+  <div id="capture-card" class="hidden mt-10 p-10 rounded-3xl text-white border shadow-2xl relative overflow-hidden w-full max-w-[400px]" style="background-color: #0f1115; border: 1px solid #ffffff1a;">
+    <h1 style="color: #60a5fa; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; font-weight: bold; margin-bottom: 0.5rem;">Academic Excellence</h1>
+    <h2 style="font-size: 1.875rem; font-weight: bold; margin-bottom: 1.5rem; font-family: serif;">Dean's Lister</h2>
+    <div style="margin-bottom: 1rem;">
+      <p id="c-name" style="font-size: 1.25rem; font-weight: 500;"></p>
+      <p id="c-sch" style="font-size: 0.875rem; color: #9ca3af;"></p>
+      <p id="c-pro" style="font-size: 0.875rem; color: #9ca3af;"></p>
     </div>
-    <div class="mt-8 pt-6 border-t border-[#ffffff1a]">
-      <p class="text-xs uppercase text-[#6b7280] mb-1">Grade Weighted Average</p>
-      <div id="c-gwa" class="text-5xl font-extrabold text-white">0.00</div>
+    <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #ffffff1a;">
+      <p style="font-size: 0.75rem; text-transform: uppercase; color: #6b7280; margin-bottom: 0.25rem;">Grade Weighted Average</p>
+      <div id="c-gwa" style="font-size: 3rem; font-weight: 800; color: #ffffff;">0.00</div>
     </div>
-    <div class="text-[9px] text-gray-600 text-center mt-3 tracking-widest uppercase">
-      gwa.reuvendev.site
-    </div>
+    <div style="font-size: 9px; color: #4b5563; text-align: center; margin-top: 1rem; letter-spacing: 0.1em; text-transform: uppercase;">gwa.reuvendev.site</div>
   </div>
 
-  <button id="download-btn" class="w-full max-w-[400px] mt-6 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-500 hover:to-emerald-500 py-3 rounded-xl font-bold text-white transition-all transform hover:scale-[1.02] flex items-center justify-center gap-2">
+  <button id="download-btn" class="hidden w-full max-w-[400px] mt-6 bg-gradient-to-r from-green-600 to-emerald-600 py-3 rounded-xl font-bold text-white transition-all">
     <span id="btn-text">Download Image</span>
   </button>
   <script type="module" src="/src/main.ts"></script>

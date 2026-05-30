@@ -29,7 +29,11 @@ function calculate() {
   const total = subjects.reduce((acc, s) => ({ p: acc.p + (s.units * s.grade), u: acc.u + s.units }), { p: 0, u: 0 });
   const gwa = total.u > 0 ? (total.p / total.u).toFixed(2) : "0.00";
   gwaDisplay.innerText = gwa;
-  deansSection.classList.toggle('hidden', parseFloat(gwa) < 85);
+  
+  const isQualified = parseFloat(gwa) >= 85;
+  deansSection.classList.toggle('hidden', !isQualified);
+  document.getElementById('capture-card')?.classList.toggle('hidden', !isQualified);
+  document.getElementById('download-btn')?.classList.toggle('hidden', !isQualified);
   updatePreview();
 }
 
@@ -41,8 +45,7 @@ function updatePreview() {
   const showGwa = (document.getElementById('t-gwa') as HTMLInputElement).checked;
   const gwaEl = document.getElementById('c-gwa')!;
   gwaEl.innerText = showGwa ? gwaDisplay.innerText : "HIDDEN";
-  gwaEl.className = showGwa ? "text-5xl font-extrabold text-white" : "text-sm text-[#6b7280] uppercase tracking-widest";
-
+  
   document.getElementById('c-name')!.style.display = (document.getElementById('t-name') as HTMLInputElement).checked ? 'block' : 'none';
   document.getElementById('c-sch')!.style.display = (document.getElementById('t-sch') as HTMLInputElement).checked ? 'block' : 'none';
   document.getElementById('c-pro')!.style.display = (document.getElementById('t-pro') as HTMLInputElement).checked ? 'block' : 'none';
