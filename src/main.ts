@@ -1,57 +1,75 @@
 import './style.css';
+import html2canvas from 'html2canvas';
 
-interface Subject {
-  id: number;
-  units: number;
-  grade: number;
-}
-
-let subjects: Subject[] = [{ id: Date.now(), units: 0, grade: 0 }];
+interface Subject { id: number; units: number; grade: number; }
+let subjects: Subject[] = JSON.parse(localStorage.getItem('gwa-data') || '[]');
 
 const container = document.getElementById('subject-container')!;
-const addBtn = document.getElementById('add-btn')!;
 const gwaDisplay = document.getElementById('gwa-display')!;
+const deansSection = document.getElementById('deans-section')!;
+
+function save() { localStorage.setItem('gwa-data', JSON.stringify(subjects)); }
 
 function render() {
-  container.innerHTML = subjects.map((sub, index) => `
-    <div class="flex gap-2 items-center">
-      <input type="number" placeholder="Units" class="units-input w-1/3 p-2 border rounded" data-index="${index}" value="${sub.units || ''}">
-      <input type="number" step="0.01" placeholder="Grade" class="grade-input w-1/3 p-2 border rounded" data-index="${index}" value="${sub.grade || ''}">
-      <button class="remove-btn text-red-500 font-bold px-2" data-index="${index}">✕</button>
+  container.innerHTML = subjects.map((sub, i) => `
+    <div class="flex gap-2">
+      <input type="number" placeholder="Units" class="w-1/2 bg-[#262629] border border-[#ffffff1a] rounded p-2 text-white" value="${sub.units || ''}" onchange="update(${i}, 'units', this.value)">
+      <input type="number" step="0.01" placeholder="Grade" class="w-1/2 bg-[#262629] border border-[#ffffff1a] rounded p-2 text-white" value="${sub.grade || ''}" onchange="update(${i}, 'grade', this.value)">
     </div>
   `).join('');
-  calculateGWA();
+  calculate();
 }
 
-function calculateGWA() {
-  const totalPoints = subjects.reduce((sum, s) => sum + (s.units * s.grade), 0);
-  const totalUnits = subjects.reduce((sum, s) => sum + s.units, 0);
-  gwaDisplay.innerText = totalUnits > 0 ? (totalPoints / totalUnits).toFixed(2) : "0.00";
+(window as any).update = (i: number, key: keyof Subject, val: string) => {
+  (subjects[i] as any)[key] = parseFloat(val);
+  save(); calculate();
+};
+
+function calculate() {
+  const total = subjects.reduce((acc, s) => ({ p: acc.p + (s.units * s.grade), u: acc.u + s.units }), { p: 0, u: 0 });
+  const gwa = total.u > 0 ? (total.p / total.u).toFixed(2) : "0.00";
+  gwaDisplay.innerText = gwa;
+  deansSection.classList.toggle('hidden', parseFloat(gwa) < 85);
+  updatePreview();
 }
 
-// Event Delegation for inputs
-container.addEventListener('input', (e) => {
-  const target = e.target as HTMLInputElement;
-  const index = parseInt(target.dataset.index!);
-  const value = parseFloat(target.value) || 0;
+function updatePreview() {
+  (document.getElementById('c-name') as HTMLElement).innerText = (document.getElementById('in-name') as HTMLInputElement).value || "Name";
+  (document.getElementById('c-sch') as HTMLElement).innerText = (document.getElementById('in-school') as HTMLInputElement).value || "School";
+  (document.getElementById('c-pro') as HTMLElement).innerText = (document.getElementById('in-prog') as HTMLInputElement).value || "Program";
+  
+  const showGwa = (document.getElementById('t-gwa') as HTMLInputElement).checked;
+  const gwaEl = document.getElementById('c-gwa')!;
+  gwaEl.innerText = showGwa ? gwaDisplay.innerText : "HIDDEN";
+  gwaEl.className = showGwa ? "text-5xl font-extrabold text-white" : "text-sm text-[#6b7280] uppercase tracking-widest";
 
-  if (target.classList.contains('units-input')) subjects[index].units = value;
-  if (target.classList.contains('grade-input')) subjects[index].grade = value;
-  calculateGWA();
+  document.getElementById('c-name')!.style.display = (document.getElementById('t-name') as HTMLInputElement).checked ? 'block' : 'none';
+  document.getElementById('c-sch')!.style.display = (document.getElementById('t-sch') as HTMLInputElement).checked ? 'block' : 'none';
+  document.getElementById('c-pro')!.style.display = (document.getElementById('t-pro') as HTMLInputElement).checked ? 'block' : 'none';
+}
+
+['in-name', 'in-school', 'in-prog', 't-name', 't-sch', 't-pro', 't-gwa'].forEach(id => {
+  document.getElementById(id)?.addEventListener('input', updatePreview);
 });
 
-// Remove button
-container.addEventListener('click', (e) => {
-  if ((e.target as HTMLElement).classList.contains('remove-btn')) {
-    const index = parseInt((e.target as HTMLElement).dataset.index!);
-    subjects.splice(index, 1);
-    render();
-  }
-});
+document.getElementById('add-btn')?.addEventListener('click', () => { subjects.push({ id: Date.now(), units: 0, grade: 0 }); render(); });
 
-addBtn.addEventListener('click', () => {
-  subjects.push({ id: Date.now(), units: 0, grade: 0 });
-  render();
+document.getElementById('download-btn')?.addEventListener('click', async () => {
+  const btn = document.getElementById('download-btn') as HTMLButtonElement;
+  const btnText = document.getElementById('btn-text')!;
+  const card = document.getElementById('capture-card')!;
+
+  btn.disabled = true;
+  btnText.innerText = "Generating...";
+  
+  const canvas = await html2canvas(card, { backgroundColor: null, scale: 2, useCORS: true });
+  const link = document.createElement('a');
+  link.download = 'deans-lister.png';
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+  
+  btn.disabled = false;
+  btnText.innerText = "Download Image";
 });
 
 render();

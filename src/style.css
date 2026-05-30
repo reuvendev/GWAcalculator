@@ -1,12 +1,18 @@
 @import "tailwindcss";
 
 body {
-  /* Deep dark charcoal background */
-  background-color: #0a0a0c; 
-  min-height: 100vh;
+  background-color: #0a0a0c;
+  min-height: 100svh;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
   align-items: center;
-  /* The blue element as a soft glow */
+  padding: 2rem 1rem;
+  color: #e5e7eb;
   background-image: radial-gradient(circle at 30% 20%, rgba(37, 99, 235, 0.15), transparent 50%);
+  overflow-y: auto;
+}
+
+#app, #capture-card {
+  width: 100%;
+  max-width: 400px;
 }
