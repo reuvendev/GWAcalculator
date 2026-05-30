@@ -44,13 +44,25 @@ function updatePreview() {
   
   const showGwa = (document.getElementById('t-gwa') as HTMLInputElement).checked;
   const gwaEl = document.getElementById('c-gwa')!;
-  gwaEl.innerText = showGwa ? gwaDisplay.innerText : "HIDDEN";
   
+  if (showGwa) {
+    gwaEl.innerText = gwaDisplay.innerText;
+    gwaEl.style.fontSize = "3rem";
+    gwaEl.style.color = "#ffffff";
+    gwaEl.style.letterSpacing = "normal";
+    gwaEl.style.textTransform = "none";
+  } else {
+    gwaEl.innerText = "HIDDEN";
+    gwaEl.style.fontSize = "0.575rem"; // Smaller text
+    gwaEl.style.color = "#4b5563";     // Grey color
+    gwaEl.style.letterSpacing = "0.1em";
+    gwaEl.style.textTransform = "uppercase";
+  }
+
   document.getElementById('c-name')!.style.display = (document.getElementById('t-name') as HTMLInputElement).checked ? 'block' : 'none';
   document.getElementById('c-sch')!.style.display = (document.getElementById('t-sch') as HTMLInputElement).checked ? 'block' : 'none';
   document.getElementById('c-pro')!.style.display = (document.getElementById('t-pro') as HTMLInputElement).checked ? 'block' : 'none';
 }
-
 ['in-name', 'in-school', 'in-prog', 't-name', 't-sch', 't-pro', 't-gwa'].forEach(id => {
   document.getElementById(id)?.addEventListener('input', updatePreview);
 });
